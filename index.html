@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17151d"><title>Movie Recap AI Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3fa;color:#211b2b;font:16px system-ui,sans-serif}
+header{background:#17151d;color:white;padding:20px 16px}header h1{font-size:21px;margin:0}header p{color:#c9bfdc;margin:6px 0 0}
+main{max-width:760px;margin:auto;padding:16px}.card{background:white;border:1px solid #e6dfef;border-radius:18px;padding:16px;margin:14px 0}
+h2{font-size:18px;margin:0 0 12px}.muted{color:#706879;font-size:13px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cfc6dc;border-radius:10px;font:inherit;margin:7px 0 12px;background:white}
+textarea{min-height:150px}button{border:0;border-radius:12px;background:#6d4bc3;color:white;padding:12px 16px;font-weight:700;font-size:15px;margin:4px 4px 4px 0}
+button.alt{background:#eee8f8;color:#493080}.status{padding:12px;background:#f1edf8;border-radius:10px;margin-top:12px;font-size:14px}
+video{width:100%;max-height:340px;background:#111;border-radius:12px;margin-top:8px}.pill{display:inline-block;background:#eee8f8;color:#493080;padding:5px 10px;border-radius:30px;font-size:12px}
+</style></head>
+<body>
+<header><h1>🎬 Movie Recap AI Studio</h1><p>ကိုယ်ပိုင် Movie Recap ဖန်တီးရေး Studio</p></header>
+<main>
+<div class="card"><span class="pill">Personal Studio</span><h2 style="margin-top:10px">၁။ ရုပ်ရှင်အချက်အလက်</h2>
+<label>ရုပ်ရှင်အမည်</label><input id="movie" placeholder="ရုပ်ရှင်အမည် ရေးပါ">
+<label>မြန်မာ Recap ဇာတ်ညွှန်း</label><textarea id="script" placeholder="မြန်မာဘာသာ ဇာတ်ညွှန်းကို ဒီမှာရေးပါ..."></textarea>
+<p class="muted">မှတ်ချက် — ဒီ Web App မှာ ဇာတ်ညွှန်းရေးပြီး ပြင်ဆင်နိုင်ပါတယ်။ AI နဲ့ အလိုအလျောက်ရေးရန် သီးခြား AI backend ချိတ်ဆက်ဖို့ လိုပါတယ်။</p></div>
+<div class="card"><h2>၂။ မြန်မာအသံ စမ်းသပ်ရန်</h2><p class="muted">ဖုန်း Browser မှာ မြန်မာအသံရှိပါက ဖတ်ပေးပါမယ်။ အသံရရှိမှုက ဖုန်းရဲ့ voice engine ပေါ်မူတည်ပါတယ်။</p>
+<button onclick="speak()">🔊 အသံနားထောင်ရန်</button><button class="alt" onclick="speechSynthesis.cancel()">ရပ်ရန်</button></div>
+<div class="card"><h2>၃။ Color Grade ရွေးရန်</h2><select id="look"><option>Teal & Orange</option><option>Dark Thriller</option><option>Vintage 35mm</option><option>Vibrant Action</option><option>Original</option></select>
+<p class="muted">ဒီနေရာမှာ look ကိုရွေးချယ်နိုင်ပါတယ်။ ဗီဒီယိုဖိုင်ပေါ် တကယ့်အရောင်ပြောင်းရန် rendering backend လိုအပ်ပါတယ်။</p></div>
+<div class="card"><h2>၄။ ဗီဒီယိုရွေးပြီး ကြည့်ရန်</h2><input type="file" id="vid" accept="video/*"><video id="preview" controls playsinline></video><p class="muted">ဗီဒီယိုကို ဖုန်းထဲမှာ preview ကြည့်နိုင်ပါတယ်။</p></div>
+<div class="card"><h2>၅။ ကိုယ်ပိုင်မှတ်စု</h2><button onclick="save()">မှတ်စုကို ဒီဖုန်းမှာ သိမ်းရန်</button><button class="alt" onclick="load()">သိမ်းထားတာ ပြန်ဖွင့်ရန်</button><div id="status" class="status">အသင့်ဖြစ်ပါပြီ။</div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function speak(){let t=$('script').value.trim();if(!t){$('status').textContent='အရင်ဆုံး ဇာတ်ညွှန်းထည့်ပါ။';return}if(!('speechSynthesis'in window)){ $('status').textContent='ဒီ Browser မှာ စာဖတ်အသံ မရနိုင်ပါ။';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='my-MM';u.rate=.88;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang.toLowerCase().startsWith('my'));if(v)u.voice=v;u.onend=()=>$('status').textContent='အသံဖတ်ပြီးပါပြီ။';u.onerror=()=>$('status').textContent='မြန်မာအသံ မရနိုင်ပါက ဖုန်း TTS setting မှာ မြန်မာအသံ ထည့်သွင်းပါ။';speechSynthesis.speak(u);$('status').textContent='အသံဖတ်နေပါသည်။'}
+$('vid').addEventListener('change',e=>{let f=e.target.files[0];if(f){$('preview').src=URL.createObjectURL(f);$('status').textContent='ဗီဒီယိုရွေးချယ်ပြီးပါပြီ။'}});
+function save(){let d={movie:$('movie').value,script:$('script').value,look:$('look').value};localStorage.setItem('recapStudio',JSON.stringify(d));$('status').textContent='မှတ်စုကို ဒီဖုန်း Browser မှာ သိမ်းပြီးပါပြီ။'}
+function load(){let d=JSON.parse(localStorage.getItem('recapStudio')||'null');if(!d){$('status').textContent='သိမ်းထားသောမှတ်စု မရှိသေးပါ။';return}$('movie').value=d.movie||'';$('script').value=d.script||'';$('look').value=d.look||'Original';$('status').textContent='မှတ်စု ပြန်ဖွင့်ပြီးပါပြီ။'}
+</script></body></html>
